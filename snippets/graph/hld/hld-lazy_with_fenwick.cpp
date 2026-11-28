@@ -57,7 +57,7 @@ public:
       seg.update(in[top[a]], in[a], v);
     }
     if(dep[a] > dep[b]) swap(a, b);
-    seg.update(in[a] + 1, in[b], v);
+    seg.update(in[a], in[b], v);
   }
 
   T operator() (int a) {
@@ -70,6 +70,6 @@ public:
       s += seg(in[top[a]], in[a]);
     }
     if(dep[a] > dep[b]) swap(a, b);
-    return s + seg(in[a] + 1, in[b]);
+    return s + seg(in[a], in[b]);
   }
 };
