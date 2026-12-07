@@ -1,11 +1,11 @@
-int read(int fd, void* buf, int cnt) {
-  int ret;
+long read(int fd, void* buf, long cnt) {
+  long ret;
   asm volatile("syscall":"=a"(ret):"0"(0L),"D"(fd),"S"(buf),"d"(cnt):"rcx","r11","memory","cc");
   return ret;
 }
 
-int write(int fd, void* buf, int cnt) {
-  int ret;
+long write(int fd, const void* buf, long cnt) {
+  long ret;
   asm volatile("syscall":"=a"(ret):"0"(1L),"D"(fd),"S"(buf),"d"(cnt):"rcx","r11","memory","cc");
   return ret;
 }
