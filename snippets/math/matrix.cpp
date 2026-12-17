@@ -23,13 +23,13 @@ struct matrix : array<array<T, M>, N> {
     return tmp;
   }
 
-  friend istream& operator>> (istream& cin, matrix<T, N, M>& v) {
-    for(int i = 0;i < N;i++) for(int j = 0;j < M;j++) cin >> v[i][j];
-    return cin;
+  friend istream& operator>> (istream& is, matrix<T, N, M>& v) {
+    for(int i = 0;i < N;i++) for(int j = 0;j < M;j++) is >> v[i][j];
+    return is;
   }
-  friend ostream& operator<< (ostream& cout, const matrix<T, N, M>& v) {
-    for(int i = 0;i < N;i++) for(int j = 0;j < M;j++) cout << v[i][j] << " \n"[j + 1 == M];
-    return cout;
+  friend ostream& operator<< (ostream& os, const matrix<T, N, M>& v) {
+    for(int i = 0;i < N;i++) for(int j = 0;j < M;j++) os << v[i][j] << " \n"[j + 1 == M];
+    return os;
   }
 };
 /* dont forget to use modular */

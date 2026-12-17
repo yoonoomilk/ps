@@ -3,24 +3,24 @@
 ### pair
 ```cpp
 template <typename T1, typename T2>
-istream& operator>> (istream& cin, pair<T1, T2>& v) {
-  return cin >> v.first >> v.second;
+istream& operator>> (istream& is, pair<T1, T2>& v) {
+  return is >> v.first >> v.second;
 }
 
 template <typename T1, typename T2>
-ostream& operator<< (ostream& cout, const pair<T1, T2>& v) {
-  return cout << format("({}, {})", v.first, v.second);
+ostream& operator<< (ostream& os, const pair<T1, T2>& v) {
+  return os << format("({}, {})", v.first, v.second);
 }
 ```
 
 ### __float128
 ```cpp
-istream& operator>> (istream& cin, __float128& v) {
-  long double a; cin >> a;
+istream& operator>> (istream& is, __float128& v) {
+  long double a; is >> a;
   v = a;
-  return cin;
+  return is;
 }
-ostream& operator<< (ostream& cout, const __float128& v) {
+ostream& operator<< (ostream& os, const __float128& v) {
   return cout << (long double)v;
 }
 ```

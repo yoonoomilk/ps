@@ -9,14 +9,14 @@ struct point {
   bool operator== (const point& v) const { return x == v.x && y == v.y; }
   auto operator<=> (const point& v) const { return tuple{x, y} <=> tuple{v.x, v.y}; }
   ll dist2() const { return (ll)x * x + (ll)y * y; }
-  friend istream& operator>> (istream& cin, point& v) { return cin >> v.x >> v.y; }
-  friend ostream& operator<< (ostream& cout, const point& v) { return cout << v.x << ' ' << v.y; }
+  friend istream& operator>> (istream& is, point& v) { return is >> v.x >> v.y; }
+  friend ostream& operator<< (ostream& os, const point& v) { return os << v.x << ' ' << v.y; }
 };
 struct line {
   point s, t;
   bool sgn() const { return s.y == t.y ? s.x < t.x : s.y < t.y; }
   bool operator< (const line& v) const { return sgn() != v.sgn() ? sgn() < v.sgn() : (t - s) / (v.t - v.s) > 0; }
-  friend ostream& operator<< (ostream& cout, const line& v) { return cout << v.s << ' ' << v.t; }
+  friend ostream& operator<< (ostream& os, const line& v) { return os << v.s << ' ' << v.t; }
 };
 using polygon = vector<point>;
 

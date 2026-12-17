@@ -23,11 +23,11 @@ public:
   explicit operator bool() const { return n != 0; }
   explicit operator double() const { return (double)n / d; }
 
-  friend istream& operator>> (istream& cin, fraction& v) {
+  friend istream& operator>> (istream& is, fraction& v) {
     v.d = 1;
-    return cin >> v.n;
+    return is >> v.n;
   }
-  friend ostream& operator<< (ostream& cout, const fraction& v) { return cout << v.n << '/' << v.d; }
+  friend ostream& operator<< (ostream& os, const fraction& v) { return os << v.n << '/' << v.d; }
 
   friend ll floor(const fraction& v) { return v.n / v.d - ((v.n % v.d != 0) && ((v.n < 0) != (v.d < 0))); }
   friend ll ceil(const fraction& v) { return v.n / v.d + ((v.n % v.d != 0) && ((v.n > 0) == (v.d > 0))); }

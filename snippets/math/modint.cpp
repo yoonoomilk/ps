@@ -16,12 +16,12 @@ public:
   _modint operator/= (const _modint& v) { return *this = *this / v; }
   _modint operator- () const { return _modint(-val); }
 
-  friend istream& operator>> (istream& cin, _modint& v) {
-    ll a; cin >> a;
+  friend istream& operator>> (istream& is, _modint& v) {
+    ll a; is >> a;
     v = _modint(a);
-    return cin;
+    return is;
   }
-  friend ostream& operator<< (ostream& cout, const _modint& v) { return cout << v.val; }
+  friend ostream& operator<< (ostream& os, const _modint& v) { return os << v.val; }
 };
 const int mod = 1'000'000'007;
 using modint = _modint<mod>;
