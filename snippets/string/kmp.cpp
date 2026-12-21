@@ -1,4 +1,4 @@
-auto kmp(string_view s, string_view p) {
+auto kmp(auto s, auto p) {
   int n = s.size(), m = p.size();
   vector<int> pi(m), match;
   for(int i = 1, j = 0;i < m;i++) {

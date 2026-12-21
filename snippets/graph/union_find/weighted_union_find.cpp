@@ -28,6 +28,6 @@ public:
     return true;
   }
   bool same(int a, int b) { return find(a) == find(b); }
-  auto diff(int a, int b) { return pair{same(a, b), weight[b] - weight[a]}; }
+  T diff(int a, int b) { return weight[b] - weight[a]; }
   int size(int i) { return -pa[find(i)]; }
 };

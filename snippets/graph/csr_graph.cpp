@@ -3,6 +3,8 @@ class csr_graph {
   vector<pii> edges;
   vector<int> cnt, csr;
 
+  friend size_t size(const csr_graph& v) { return v.sz - 1; }
+
 public:
   csr_graph(int n) : sz(n + 2) {}
 
