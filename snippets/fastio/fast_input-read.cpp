@@ -2,13 +2,13 @@
 
 class _istream {
   static const int sz = 1 << 20;
-  char rbuf[sz], *rp = rbuf + sz;
+  char rbuf[sz + 1], *rp = rbuf + sz;
   bool END_FLAG = false;
 
   constexpr bool is_blank(char c) { return c == ' ' || c == '\n'; }
   constexpr bool is_eof(char c) { return c == '\0'; }
   char rc() {
-    if(rp == rbuf + sz) read(0, rp = rbuf, sz);
+    if(rp == rbuf + sz) rbuf[max<int>(0, read(0, rp = rbuf, sz))] = 0;
     return *rp++;
   }
 
