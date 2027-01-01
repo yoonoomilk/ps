@@ -1,5 +1,3 @@
-#include <unistd.h>
-
 class _istream {
   static const int sz = 1 << 20;
   char rbuf[sz + 1], *rp = rbuf + sz;

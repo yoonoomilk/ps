@@ -1,7 +1,7 @@
 class const_lca {
   const int sz;
   vector<pii> edges;
-  vector<int> dep, pa, top, in, mask;
+  vector<int> dep, top, in, mask;
 
 public:
   const_lca(int n) : sz(n + 1),

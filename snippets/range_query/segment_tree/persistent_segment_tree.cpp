@@ -2,7 +2,7 @@ template <typename T, typename Merge, T raw = T()>
 class persistent_segment_tree {
   const int sz;
   struct node {
-    int l = -1, r = -1;
+    int l = 0, r = 0;
     T v = raw;
   };
   vector<node> tree;
@@ -15,13 +15,12 @@ class persistent_segment_tree {
   }
 
   void update(int prev, int cur, int s, int e, int i, const T& v) {
-    node tmp = ~prev ? tree[prev] : node();
-    tree[cur] = tmp;
-    tree[cur].v = op(tmp.v, v);
+    tree[cur] = tree[prev];
+    tree[cur].v = op(tree[prev].v, v);
     if(s == e) return;
     int m = (s + e) / 2;
-    if(i <= m) update(tmp.l, tree[cur].l = append(), s, m, i, v);
-    else update(tmp.r, tree[cur].r = append(), m + 1, e, i, v);
+    if(i <= m) update(tree[prev].l, tree[cur].l = append(), s, m, i, v);
+    else update(tree[prev].r, tree[cur].r = append(), m + 1, e, i, v);
   }
 
   T query(int cur, int s, int e, int l, int r) {
@@ -33,7 +32,7 @@ class persistent_segment_tree {
 
 public:
   persistent_segment_tree(int n) : sz(n) {
-    root.push_back(-1);
+    root.push_back(append());
   }
 
   int update(int prev, int i, const T& v) {

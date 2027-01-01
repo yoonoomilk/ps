@@ -1,5 +1,3 @@
-#include <unistd.h>
-
 class _ostream {
   static const int sz = 1 << 18;
   char wbuf[sz], *wp = wbuf;
